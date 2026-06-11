@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratio Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: #1f1f21;
+            color: #ffffff;
+            padding: 0;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #1f1f21;
+        }
+
+        /* Header */
+        .header {
+            background: #141415;
+            padding: 24px 20px;
+            border-bottom: 1px solid #2a2a2c;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .header-title {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 100;
+            letter-spacing: 1.5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #999;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        /* Content */
+        .content {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            color: #ffd700;
+            text-transform: uppercase;
+        }
+
+        /* Presets */
+        .presets-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .presets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+        }
+
+        .preset-btn {
+            background: #2a2a2c;
+            border: 1px solid #2a2a2c;
+            color: #ffffff;
+            padding: 14px 12px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 0;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preset-btn:hover {
+            background: #3a3a3c;
+            border-color: #ffd700;
+        }
+
+        .preset-btn:active {
+            background: #ffd700;
+            color: #1f1f21;
+        }
+
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        input[type="number"],
+        select {
+            background: #2a2a2c;
+            border: 1px solid #3a3a3c;
+            color: #ffffff;
+            padding: 12px 12px;
+            font-size: 14px;
+            border-radius: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            min-height: 44px;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: #2a2a2c;
+        }
+
+        .ratio-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ratio-input input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .ratio-input span {
+            font-size: 14px;
+            color: #999;
+            padding: 0 4px;
+        }
+
+        .ratio-input select {
+            flex: 1;
+        }
+
+        /* Result Section */
+        .result-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .result-box {
+            background: #2a2a2c;
+            border: 1px solid #3a3a3c;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-radius: 0;
+            min-height: 80px;
+            justify-content: center;
+        }
+
+        .result-value-large {
+            font-size: 36px;
+            font-weight: 200;
+            letter-spacing: -1px;
+        }
+
+        .result-value-small {
+            font-size: 24px;
+            font-weight: 200;
+        }
+
+        .result-unit {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .divider-small {
+            height: 1px;
+            background: #3a3a3c;
+            margin: 8px 0;
+        }
+
+        /* Tablet & Mobile Adjustments */
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px 16px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .header p {
+                font-size: 11px;
+            }
+
+            .content {
+                padding: 16px;
+            }
+
+            .card {
+                gap: 24px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .presets {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .preset-btn {
+                padding: 14px 8px;
+                font-size: 10px;
+            }
+
+            .result-value-large {
+                font-size: 28px;
+            }
+
+            .result-value-small {
+                font-size: 18px;
+            }
+
+            .result-box {
+                padding: 16px;
+                min-height: 70px;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+            .header {
+                padding: 16px 12px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .header p {
+                font-size: 10px;
+            }
+
+            .content {
+                padding: 12px;
+            }
+
+            .card {
+                gap: 20px;
+            }
+
+            .presets {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+
+            .preset-btn {
+                padding: 12px 8px;
+                font-size: 9px;
+                min-height: 40px;
+            }
+
+            .input-label {
+                font-size: 10px;
+            }
+
+            input[type="number"],
+            select {
+                padding: 10px 10px;
+                font-size: 13px;
+                min-height: 40px;
+            }
+
+            .ratio-input {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .ratio-input input,
+            .ratio-input select {
+                width: 100%;
+            }
+
+            .ratio-input span {
+                display: none;
+            }
+
+            .result-section {
+                gap: 12px;
+            }
+
+            .result-box {
+                padding: 14px;
+                min-height: 60px;
+            }
+
+            .result-value-large {
+                font-size: 24px;
+            }
+
+            .result-value-small {
+                font-size: 16px;
+            }
+
+            .result-unit {
+                font-size: 11px;
+            }
+
+            .divider-small {
+                margin: 6px 0;
+            }
+
+            .section-title {
+                font-size: 10px;
+            }
+        }
+
+        /* Large desktop */
+        @media (min-width: 1024px) {
+            .header {
+                padding: 40px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .content {
+                padding: 40px;
+            }
+
+            .card {
+                gap: 32px;
+            }
+
+            .presets {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .preset-btn {
+                padding: 12px 16px;
+                font-size: 11px;
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">
+                <h1>RATIO CALCULATOR</h1>
+                <p style="font-size: 10px; font-weight: 300; letter-spacing: 0.3px; color: #999;">By Akram kbibchi</p>
+            </div>
+            
+            <!-- Logo -->
+            <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <style>
+                        .logo-fill { fill: #ffd700; opacity: 0.8; }
+                        .logo-stroke { stroke: #ffd700; stroke-width: 2; fill: none; opacity: 0.8; }
+                    </style>
+                </defs>
+                <!-- Left rectangle (16:9 aspect ratio visual) -->
+                <rect x="15" y="30" width="25" height="40" class="logo-stroke" rx="2"/>
+                <!-- Right rectangle (1:1 aspect ratio visual) -->
+                <rect x="60" y="30" width="25" height="25" class="logo-stroke" rx="2"/>
+                <!-- Center divider line -->
+                <line x1="50" y1="45" x2="50" y2="55" class="logo-stroke" stroke-linecap="round"/>
+                <!-- Ratio indicator -->
+                <circle cx="50" cy="50" r="3" class="logo-fill"/>
+            </svg>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="card">
+                <!-- Presets Section -->
+                <div class="presets-section">
+                    <div class="section-title">Presets</div>
+                    <div class="presets">
+                        <button class="preset-btn" onclick="setPixels(1280)">HD</button>
+                        <button class="preset-btn" onclick="setPixels(1920)">Full HD</button>
+                        <button class="preset-btn" onclick="setPixels(2048)">2K</button>
+                        <button class="preset-btn" onclick="setPixels(3840)">4K</button>
+                        <button class="preset-btn" onclick="setPixels(4096)">4K DCI</button>
+                    </div>
+                </div>
+
+                <!-- Input Grid -->
+                <div class="input-grid">
+                    <!-- Pixels -->
+                    <div class="input-group">
+                        <div class="input-label">Pixels</div>
+                        <input type="number" id="pixels" value="3840" placeholder="3840">
+                    </div>
+
+                    <!-- Aspect Ratio -->
+                    <div class="input-group">
+                        <div class="input-label">Aspect Ratio</div>
+                        <div class="ratio-input">
+                            <input type="number" id="ratio" value="2.39" step="0.01" placeholder="2.39">
+                            <span>:1</span>
+                            <select id="ratioPreset" onchange="applyRatioPreset()">
+                                <option value="">Custom</option>
+                                <option value="1.33">1.33:1</option>
+                                <option value="1.60">1.60:1</option>
+                                <option value="1.78">1.78:1</option>
+                                <option value="1.85">1.85:1</option>
+                                <option value="2.35">2.35:1</option>
+                                <option value="2.39">2.39:1</option>
+                                <option value="1.00">1:1</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section">
+                    <div class="section-title">Result</div>
+                    
+                    <!-- Pixel Width -->
+                    <div class="result-box">
+                        <div class="result-value-large" id="resultInt">—</div>
+                        <div class="result-unit">pixels</div>
+                    </div>
+
+                    <div class="divider-small"></div>
+
+                    <!-- Decimal -->
+                    <div class="result-box">
+                        <div class="result-value-small" id="resultDec">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pixelsInput = document.getElementById('pixels');
+        const ratioInput = document.getElementById('ratio');
+        const ratioPreset = document.getElementById('ratioPreset');
+        const resultInt = document.getElementById('resultInt');
+        const resultDec = document.getElementById('resultDec');
+
+        function calculate() {
+            const pixels = parseFloat(pixelsInput.value);
+            const ratio = parseFloat(ratioInput.value);
+
+            if (pixels > 0 && ratio > 0) {
+                const result = pixels / ratio;
+                resultInt.textContent = Math.round(result);
+                resultDec.textContent = result.toFixed(2);
+                resultInt.style.color = '#ffd700';
+                resultDec.style.color = '#ffd700';
+            } else {
+                resultInt.textContent = '—';
+                resultDec.textContent = '—';
+                resultInt.style.color = '#444';
+                resultDec.style.color = '#444';
+            }
+        }
+
+        function setPixels(value) {
+            pixelsInput.value = value;
+            calculate();
+        }
+
+        function applyRatioPreset() {
+            if (ratioPreset.value) {
+                ratioInput.value = ratioPreset.value;
+                calculate();
+            }
+        }
+
+        pixelsInput.addEventListener('input', calculate);
+        ratioInput.addEventListener('input', () => {
+            ratioPreset.value = '';
+            calculate();
+        });
+
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
